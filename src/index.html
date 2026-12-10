@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f6f8">
+  <meta name="description" content="在本机填写并保存记录。">
+  <title>简易填写系统</title>
+  <script src="/theme-bootstrap.js"></script>
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="top-inner">
+      <span class="brand"><span class="paper-mark" aria-hidden="true"></span>简易填写系统</span>
+      <label class="appearance">外观
+        <select data-theme-control>
+          <option value="system">跟随系统</option><option value="light">浅色</option><option value="dark">深色</option>
+        </select>
+      </label>
+    </div>
+  </header>
+  <main>
+    <h1>填写工作台</h1>
+    <div class="workspace">
+      <section class="panel editor" aria-labelledby="new-entry">
+        <h2 id="new-entry">新建记录</h2>
+        <form id="entry-form">
+          <fieldset id="fields">
+            <label for="title">标题</label>
+            <input id="title" name="title" maxlength="80" required placeholder="给这条记录起个名字">
+            <div class="field-head">
+              <label for="content">填写内容</label>
+              <span id="counter">0 / 2000</span>
+            </div>
+            <textarea id="content" name="content" rows="7" maxlength="2000" required placeholder="输入需要保存的内容"></textarea>
+          </fieldset>
+          <div class="form-footer">
+            <button id="save" type="submit">保存记录</button>
+            <span id="notice" role="status"></span>
+          </div>
+        </form>
+      </section>
+      <section class="panel recent" aria-labelledby="recent-heading">
+        <div class="section-head">
+          <h2 id="recent-heading">最近记录</h2>
+          <button class="secondary" id="refresh" type="button">刷新</button>
+        </div>
+        <div id="history" aria-live="polite">正在读取记录…</div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
